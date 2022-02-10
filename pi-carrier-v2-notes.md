@@ -93,7 +93,7 @@ $ bramble led Z
 $
 ```
 
-### Engineering Change Order 1: Pi CAN XTAL  ###
+### Engineering Change Order 1: Pi CAN oscillator replacement  ###
 
 Problem: the Pi CAN interface cannot run at designed 1MB/s due to wrong clock frequency.
 
