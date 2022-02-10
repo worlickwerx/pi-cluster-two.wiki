@@ -72,6 +72,15 @@ $ bramble canping 10  # If slot 0, ping my service processor
 7 bytes from 10: seq=1 time=1.7 ms
 ```
 
+### Verify I2C communication with service processor
+```
+$ bramble slot
+0
+$ bramble firmware-version
+1
+$ bramble led Z
+$
+```
 
 ### Engineering Change Order 1: Pi CAN XTAL  ###
 
