@@ -50,4 +50,33 @@ $ ./configure
 $ make
 $ make check
 # make install
+# cp /usr/local/lib/systemd/system/powerman.service /etc/systemd/system/powerman.service
+```
+And hand edit the pats in the `powerman.service` file to point to `/usr/local` if necessary, e.g.
+```
+[Unit]
+Description=PowerMan
+After=syslog.target network.target
+
+[Service]
+Type=forking
+PrivateTmp=yes
+User=daemon
+Group=daemon
+ExecStart=/usr/local/sbin/powermand
+PIDFile=/usr/local/var/run/powerman/powermand.pid
+
+[Install]
+WantedBy=multi-user.target
+```
+Copy the bramble device file from the `pi-cluster-two` git project:
+```
+# cp bramble/etc/bramble.dev /usr/local/etc/powerman/
+```
+Create `/usr/local/etc/powerman/powerman.conf`, being careful to omit self!
+```
+include "/usr/local/etc/powerman/bramble.dev"
+
+device "picl" "bramble" "/usr/local/bin/bramble powerman-helper |&"
+node "picl[1-7]" "picl" "[1-7]"
 ```
