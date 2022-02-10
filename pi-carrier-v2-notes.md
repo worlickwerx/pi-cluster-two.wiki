@@ -2,6 +2,17 @@
 
 Steps needed to bring up a pi-carrier v2 board.
 
+### First boot
+
+Set boot1 jumper (J3) to `flash` and using StlinkV2, load service processor firmware.
+
+Set power control jumper (J2) to `on`.
+
+Burn a copy of raspbian into an sdcard, mount the boot partition, and add an empty file named `ssh`.
+
+Install the card, plug in network, and power up.  The pi should power on (front panel red LED on).
+It will DHCP a network address.  It should be possible to ssh to `raspberrypi` and login as user `pi`, password `raspberry`.
+
 ### Raspi-config
 
 Set the following options via `raspi-config` and reboot:
