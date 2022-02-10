@@ -19,7 +19,7 @@ Set the following options via `raspi-config` and reboot:
 
 System Options
 * Set password for `pi` account
-* Set hostanme
+* Set hostanme (may want to append the slot number)
 * Set boot mode to `Text console`
 
 Interface options 
