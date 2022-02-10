@@ -2,7 +2,28 @@
 
 Steps needed to bring up a pi-carrier v2 board.
 
-### Disable wireless interfaces
+### Raspi-config
+
+Set the following options via `raspi-config` and reboot:
+
+System Options
+* Set password for `pi` account
+* Set hostanme
+* Set boot mode to `Text console`
+
+Interface options 
+* Enable SSH
+* Enable SPI
+* Enable I2C
+* Serial Port - YES
+
+Localization
+* Set Locale and Timezone
+
+Advanced
+* Expand filesystem
+
+### Disable wireless
 
 Append to `/boot/config.txt` (and reboot):
 
@@ -11,10 +32,6 @@ Append to `/boot/config.txt` (and reboot):
 dtoverlay=disable-wifi
 dtoverlay=disable-bt
 ```
-
-### Enable serial console (for console over CAN)
-
-In `raspi-config`, select `Interfacing options > Serial Port > Yes`
 
 ### Configure CAN network
 
