@@ -78,5 +78,24 @@ Create `/usr/local/etc/powerman/powerman.conf`, being careful to omit self!
 include "/usr/local/etc/powerman/bramble.dev"
 
 device "picl" "bramble" "/usr/local/bin/bramble powerman-helper |&"
-node "picl[1-7]" "picl" "[1-7]"
+#node "picl[1-7]" "picl" "[1-7]"
+node "picl2" "picl" "2"
+```
+Enable the service
+```
+# systemctl start powerman
+# systemctl enable powerman
+```
+Test
+```
+$ pm -q
+on:      
+off:     picl2
+unknown: 
+$ pm -1 picl2
+Command completed successfully
+$ pm -q
+on:      picl2
+off:     
+unknown: 
 ```
