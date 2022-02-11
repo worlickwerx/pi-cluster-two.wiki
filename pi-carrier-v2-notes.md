@@ -1,8 +1,8 @@
-## pi-carrier v2 bring-up ##
+# pi-carrier v2 bring-up ##
 
 Steps needed to bring up a pi-carrier v2 board.
 
-### First boot
+## First boot
 
 Set boot1 jumper (J3) to `flash` and using StlinkV2, load service processor firmware.
 
@@ -13,7 +13,7 @@ Burn a copy of raspbian into an sdcard, mount the boot partition, and add an emp
 Install the card, plug in network, and power up.  The pi should power on (front panel red LED on).
 It will DHCP a network address.  It should be possible to ssh to `raspberrypi` and login as user `pi`, password `raspberry`.
 
-### Raspi-config
+## Raspi-config
 
 Set the following options via `raspi-config` and reboot:
 
@@ -44,7 +44,7 @@ dtoverlay=disable-wifi
 dtoverlay=disable-bt
 ```
 
-### Configure CAN network
+## Configure CAN network
 
 Append to `/boot/config.txt` (and reboot):
 ```
@@ -83,7 +83,7 @@ $ bramble canping 10  # If slot 0, ping my service processor
 7 bytes from 10: seq=1 time=1.7 ms
 ```
 
-### Verify I2C communication with service processor
+## Verify I2C communication with service processor
 ```
 $ bramble slot
 0
@@ -93,7 +93,7 @@ $ bramble led Z
 $
 ```
 
-### Engineering Change Order 1: Pi CAN oscillator replacement  ###
+## Engineering Change Order 1: Pi CAN oscillator replacement  ###
 
 Problem: the Pi CAN interface cannot run at designed 1MB/s due to wrong clock frequency.
 
