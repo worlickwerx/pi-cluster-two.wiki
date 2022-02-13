@@ -103,6 +103,6 @@ Alt Solution: since solder rework of this package is difficult due to pads compl
 
 ## ECO 2: Replace R8 with 0R
 
-Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing throttling and potentially SDCARD corruption.
+Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption.
 
 Solution: Replace R8 current shunt with 0R jumper, effectively disabling current measurement.
