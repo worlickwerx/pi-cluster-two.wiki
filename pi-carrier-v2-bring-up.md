@@ -53,7 +53,7 @@ dtparam=spi=on
 dtoverlay=spi1-1cs
 dtoverlay=mcp2515,spi1-0,oscillator=16000000,speed=1000000,interrupt=12
 ```
-Create `/etc/systemd/network/80-can-network`:
+Create `/etc/systemd/network/80-can.network`:
 ```
 [Match]
 Name=can0
