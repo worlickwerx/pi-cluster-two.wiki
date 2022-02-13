@@ -93,11 +93,16 @@ $ bramble led Z
 $
 ```
 
-## Engineering Change Order 1: Pi CAN oscillator replacement  ###
+## ECO 1: Pi CAN oscillator replacement  ###
 
 Problem: the Pi CAN interface cannot run at designed 1MB/s due to wrong clock frequency.
 
 Solution: Replace X1 Abracon ASE-8.000MHz-LC oscillator with Abracon ASE-16.000MHz-LC
 
 Alt Solution: since solder rework of this package is difficult due to pads completely under the part, an alternative is to remove X1 and install 16 MHz through-hole XTAL on the proto area with bodge wires to MCP2515 XTAL inputs.  Add 22pF caps close to MCP2515 from XTAL inputs to ground.
-![xtal hack](https://lh3.googleusercontent.com/MnryO5w9qY4oYV5TgLua46mNKmHwlLSL4vmbBBa5Ggf7BGNGy2bZ3Y3Ud6LRWieC8mAVqEKaJS8ylt5r203XoL-2guzzSYL4qNvibYqsraxtcqYWyIGlEl4pFaboG-CMza9DauMwG2R6LI8lwwfbFD851-ie-zvB4_7B5AfgcqRDTSxgbDo5BGGQg_MkSwpVLiwWB3_3EXZMc26h11OLHStHcDxJhjg_7se8iFzKEhDqASqhvy_frjWcBPUtwRARV6InCixrdSxbnCqk9ia7hnGFuRk_V3VX_9Hw5rHdBrqhsEnT7696rbU7YsOhlU-cN7oJeyfcEqi_IGG8vacyhXwPDHFRdhaQ-XDrqsX_8RoivxfdNZLnNTDZyNdA7hnJONbMYOtW_nLuBVGzVRwB_iUSu21KleCKJxlYNUAW5XtjisOKFp0vaSnoDZUVOxED9OywBMDiFEhkgV668LQSD7LsY9dm4es3JVEEFoVL6EFUunXot0khL7K0iskX1BRCdRzm_Fu88CIt8kR4_TwmhEO_g-r4jZOAhprPk_5d8-7Pg0wqrwtlgHNylIgpUTjaRyqv8YA1fTWyAj9ZM1L3wrtyxPgEhen0R643EjbEO5SapTYa2uFzqP35wAgk7Mp3p3Iph4Uvr5fSijyn2ZRtOXghUuTmIfbg48CHfORoOfyN2KY_sEdFS0Js2HX8iSBOcFuCwlcKOUrA1qcdb0kIMBbv=w704-h839-no?authuser=0)
+
+## ECO 2: Replace R8 with 0R
+
+Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing throttling and potentially SDCARD corruption.
+
+Solution: Replace R8 current shunt with 0R jumper, effectively disabling current measurement.
