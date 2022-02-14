@@ -8,7 +8,7 @@ Set boot1 jumper (J3) to `flash` and using StlinkV2, load service processor firm
 
 Set power control jumper (J2) to `on`.
 
-Burn a copy of raspbian into an sdcard, mount the boot partition, and add an empty file named `ssh`.
+Burn a copy of raspbian 64-bit into an sdcard, mount the boot partition, and add an empty file named `ssh`.
 
 Install the card, plug in network, and power up.  The pi should power on (front panel red LED on).
 It will DHCP a network address.  It should be possible to ssh to `raspberrypi` and login as user `pi`, password `raspberry`.
@@ -31,9 +31,6 @@ Interface options
 Localization
 * Set Locale and Timezone
 
-Advanced
-* Expand filesystem
-
 ### Disable wireless
 
 Append to `/boot/config.txt` (and reboot):
@@ -43,7 +40,6 @@ Append to `/boot/config.txt` (and reboot):
 dtoverlay=disable-wifi
 dtoverlay=disable-bt
 ```
-
 ## Configure CAN network
 
 Append to `/boot/config.txt` (and reboot):
