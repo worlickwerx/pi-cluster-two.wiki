@@ -1,5 +1,3 @@
-# pi-carrier v2 bring-up ##
-
 Steps needed to bring up a pi-carrier v2 board.
 
 ## First boot
