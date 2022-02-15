@@ -4,7 +4,7 @@ The v1 hardware changes are as follows:
 
 ## ECO 1
 
-Problem: SWO from service processor is routed to J1 pin A15 trace, but A15 is OR_INA in later designs.
+Problem: SWO from service processor is routed to J1 pin A15 trace, but A15 is OR_INA in later bus layouts.
 
 Solution: cut trace A15 to avoid future conflicts
 
