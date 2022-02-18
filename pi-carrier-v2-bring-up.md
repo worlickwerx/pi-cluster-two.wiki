@@ -103,4 +103,6 @@ Solution: Replace R8 current shunt with 0R jumper, effectively disabling current
 
 ## ECO 3: Remove R12, R13
 
-The 4.7K pullup resistors on the Pi I2C are not necessary, as the Pi has internal 1.8K pulls to 3V3.
+Problem: R12 and R13 pull the Pi I2C SDA, SCL lines to PI_3V3, but the Pi already has on-board pullups.
+
+Solution: Remove R12, R13.
