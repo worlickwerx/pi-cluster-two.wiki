@@ -13,3 +13,9 @@ Solution: cut trace A15 to avoid future conflicts
 Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption.
 
 Solution: Replace R6 current shunt with 0R jumper, effectively disabling current measurement.
+
+## ECO 3
+
+Problem: R12 and R13 pull the Pi I2C SDA, SCL lines to PI_3V3, but the Pi already has on-board pullups.
+
+Solution: Remove R12, R13.
