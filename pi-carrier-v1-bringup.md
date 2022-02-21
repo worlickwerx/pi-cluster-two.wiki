@@ -10,7 +10,7 @@ Solution: cut trace A15 to avoid future conflicts
 
 ## ECO 2
 
-Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption.  In addition, firmware v2 and beyond uses pi RUN_PG and GLOBAL_EN to control power instead of switching PI_5V externally.
+Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption.  In addition, firmware v2 and beyond uses pi J2 to control power instead of switching PI_5V externally.
 
 Solution: do the following
 - Remove R6 current shunt
