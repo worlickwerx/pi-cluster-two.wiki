@@ -29,6 +29,11 @@ Interface options
 Localization
 * Set Locale and Timezone
 
+Advanced Options
+* Set Bootloader version to latest
+
+Reboot.
+
 ### Bootloader Config
 
 Set bootloader parameters so that shutdown -h turns off PMIC
