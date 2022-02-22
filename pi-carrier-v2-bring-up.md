@@ -95,7 +95,7 @@ Solution: Replace X1 Abracon ASE-8.000MHz-LC oscillator with Abracon ASE-16.000M
 
 Alt Solution: since solder rework of this package is difficult due to pads completely under the part, an alternative is to remove X1 and install 16 MHz through-hole XTAL on the proto area with bodge wires to MCP2515 XTAL inputs.  Add 22pF caps close to MCP2515 from XTAL inputs to ground.
 
-## ECO 2: Replace R8 with 0R
+## ECO 2: Direct wire pi to +5V and control power with J2
 
 Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption. In addition, firmware v2 and beyond uses pi J2 to control power instead of switching PI_5V externally.
 
