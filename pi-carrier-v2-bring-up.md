@@ -29,6 +29,14 @@ Interface options
 Localization
 * Set Locale and Timezone
 
+### Bootloader Config
+
+Set bootloader parameters so that shutdown -h turns off PMIC
+```
+$ sudo rpi-eeprom-config --edit
+```
+Set WAKE_ON_GPIO=0 and POWER_OFF_ON_HALT=1.  Save and exit.
+
 ### Disable wireless
 
 Append to `/boot/config.txt` (and reboot):
