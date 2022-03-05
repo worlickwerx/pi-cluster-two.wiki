@@ -23,3 +23,15 @@ Solution: do the following
 Problem: R12 and R13 pull the Pi I2C SDA, SCL lines to PI_3V3, but the Pi already has on-board pullups.
 
 Solution: Remove R12, R13.
+
+## ECO 4
+
+Problem: STM32 cannot be programmed by the pi.
+
+Solution: Connect SWD to pi GPIO and program using openocd:
+- Cut trace between J4 pin 1 and J1 pin A16
+- Cut trace between J4 pin 2 and J1 pin A17
+- Solder a jumper from blue pill SWDIO to J4 pin 1
+- Solder a jumper from blue pill SWCLK to J4 pin 2
+- Solder a jumper from J4 pin 1 to J5 pin 22 (GPIO 25)
+- Solder a jumper from J4 pin 2 to J5 pin 23 (GPIO 11)
