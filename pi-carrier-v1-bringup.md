@@ -35,3 +35,9 @@ Solution: Connect SWD to pi GPIO and program using openocd:
 - Solder a jumper from blue pill SWCLK to J4 pin 2
 - Solder a jumper from J4 pin 1 to J5 pin 22 (GPIO 25)
 - Solder a jumper from J4 pin 2 to J5 pin 23 (GPIO 11)
+
+## ECO 5
+
+Problem: power LED D1 is too bright and serves little purpose next to pi LEDs
+
+Solution: remove D1
