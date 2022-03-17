@@ -41,3 +41,9 @@ Solution: Connect SWD to pi GPIO and program using openocd:
 Problem: power LED D1 is too bright and serves little purpose next to pi LEDs
 
 Solution: remove D1
+
+## ECO 6
+
+Problem: First access to I2C from pi sometimes fails
+
+Solution: I2C bus floats until pi pull-ups are energized.  Add 4.7K resistors between blue pill 3V3 (pin 38) and SDA (pin 36);  3V3 (pin 38) and SCL (pin 35).
