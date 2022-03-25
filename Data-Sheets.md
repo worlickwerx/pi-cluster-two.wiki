@@ -19,3 +19,7 @@
 [MAX7219/MAX7221 Serially Interfaced, 8-Digit LED Display Drivers](https://datasheets.maximintegrated.com/en/ds/MAX7219-MAX7221.pdf)
 
 [LTP747KR 5x7 LED Matrix Display](https://optoelectronics.liteon.com/upload/download/DS30-2000-064/P747KR.pdf)
+
+### RTC (emulated)
+
+[DS1307 64 x 8 I2C real time clock](https://datasheets.maximintegrated.com/en/ds/DS1307.pdf)
