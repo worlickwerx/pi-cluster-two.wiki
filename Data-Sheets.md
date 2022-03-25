@@ -23,3 +23,7 @@
 ### RTC (emulated)
 
 [DS1307 64 x 8 I2C real time clock](https://datasheets.maximintegrated.com/en/ds/DS1307.pdf)
+
+### Raspberry Pi Foundation
+
+https://datasheets.raspberrypi.com/
