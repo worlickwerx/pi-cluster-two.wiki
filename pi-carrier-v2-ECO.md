@@ -1,4 +1,4 @@
-## ECO 1: Pi CAN oscillator replacement  ###
+## ECO 1: increase CAN oscillator frequency  ###
 
 Problem: the Pi CAN interface cannot run at designed 1MB/s due to wrong clock frequency.
 
@@ -6,7 +6,7 @@ Solution: Replace X1 Abracon ASE-8.000MHz-LC oscillator with Abracon ASE-16.000M
 
 Alt Solution: since solder rework of this package is difficult due to pads completely under the part, an alternative is to remove X1 and install 16 MHz through-hole XTAL on the proto area with bodge wires to MCP2515 XTAL inputs.  Add 22pF caps close to MCP2515 from XTAL inputs to ground.
 
-## ECO 2: Direct wire pi to +5V and control power with J2
+## ECO 2: Improve pi power delivery/control
 
 Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption. In addition, firmware v2 and beyond uses pi J2 to control power instead of switching PI_5V externally.
 
@@ -16,7 +16,7 @@ Solution: do the following
 - Solder a jumper from pi J2 GLOBAL_EN to U6 pin 27 (PB14)
 - Solder a jumper from pi J2 RUN_PG to U6 pin 29 (PA8)
 
-## ECO 3: Remove R12, R13
+## ECO 3: remove I2C pull-ups to pi 3V3
 
 Problem: R12 and R13 pull the Pi I2C SDA, SCL lines to PI_3V3, but the Pi already has on-board pullups.
 
@@ -30,13 +30,13 @@ Solution: Connect SWD to pi GPIO and program using openocd:
 - Solder a jumper from J9 pin 3 (SWDIO) to J5 pin 22 (GPIO 25)
 - Solder a jumper from J9 pin 2 (SWCLK) to J5 pin 23 (GPIO 11)
 
-## ECO 5: Remove annoying and useless LED
+## ECO 5: Remove power LED
 
 Problem: power LED D1 is too bright and serves little purpose next to pi LEDs
 
 Solution: remove D1
 
-## ECO 6: Fix error on first access to I2C
+## ECO 6: add I2C pull-ups to STM32 3V3
 
 Problem: First access to I2C from pi sometimes fails
 
