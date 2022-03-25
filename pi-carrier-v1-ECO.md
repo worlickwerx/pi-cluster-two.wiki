@@ -1,7 +1,3 @@
-Follow v2 bringup steps less Linux CAN/SPI configuration since the v1 board does not have a Linux CAN adapter.
-
-The v1 hardware changes are as follows:
-
 ## ECO 1
 
 Problem: SWO from service processor is routed to J1 pin A15 trace, but A15 is OR_INA in later bus layouts.
