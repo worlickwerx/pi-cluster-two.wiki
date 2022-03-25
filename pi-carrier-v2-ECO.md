@@ -8,7 +8,7 @@ Alt Solution: since solder rework of this package is difficult due to pads compl
 
 ## ECO 2: Improve pi power delivery/control
 
-Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption. In addition, firmware v2 and beyond uses pi J2 to control power instead of switching PI_5V externally.
+Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption. In addition, firmware has switched to using pi J2 to control power instead of switching PI_5V externally.
 
 Solution: do the following
 - Remove R8 current shunt
