@@ -32,7 +32,7 @@ Localization
 Advanced Options
 * Set Bootloader version to latest
 
-### Bootloader Config
+## Bootloader Config
 
 Set bootloader parameters so that shutdown -h turns off PMIC
 ```
@@ -40,7 +40,7 @@ $ sudo rpi-eeprom-config --edit
 ```
 Set WAKE_ON_GPIO=0 and POWER_OFF_ON_HALT=1.  Save and exit.
 
-### Disable wireless
+## Disable wireless
 
 Append to `/boot/config.txt` (and reboot):
 
@@ -88,14 +88,34 @@ $ bramble canping 10  # If slot 0, ping my service processor
 7 bytes from 10: seq=1 time=1.7 ms
 ```
 
-## Verify I2C communication with service processor
+## Configure real time clock and nvram access
+
+Add to `/etc/config.txt` and reboot:
+```
+dtoverlay=i2c-rtc,ds1307
+```
+Verify nvram access:
 ```
 $ bramble slot
 0
-$ bramble firmware-version
-1
+$ bramble version
+bramble: 0.1.0-227-g0a6170a
+firmware: 0.1.0-227-g0a6170a
 $ bramble led Z
 $
+```
+Configure real time clock
+```
+$ sudo apt remove -y fake-hwclock
+$ sudo update-rc.d -f fake-hwclock remove
+$ sudo systemctl disable fake-hwclock 
+```
+TODO: add instructions to edit `/lib/udev/hwclock-set`
+
+Enable load/temperature graph
+```
+$ sudo systemctl start bramble
+$ sudo systemctl enable bramble
 ```
 
 ## ECO 1: Pi CAN oscillator replacement  ###
