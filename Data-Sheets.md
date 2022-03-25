@@ -4,10 +4,6 @@
 
 [AP64501 3.8V TO 40V INPUT, 5A LOW IQ SYNCHRONOUS BUCK WITH PROGRAMMABLE SOFT-START TIME](https://www.diodes.com/assets/Datasheets/AP64501.pdf)
 
-[INA1x9 High-Side Measurement Current Shunt Monitor](https://www.ti.com/lit/ds/symlink/ina169.pdf)
-
-[TPS27081A 1.2-V to 8-V, 3-A PFET High-Side Load Switch With Level Shift and Adjustable Slew Rate Control](https://www.ti.com/lit/ds/symlink/tps27081a.pdf)
-
 ### CAN Bus
 
 [MCP2515 Stand-Alone CAN Controller with SPI Interface](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Stand-Alone-CAN-Controller-with-SPI-20001801J.pdf)
