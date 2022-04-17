@@ -22,3 +22,4 @@
 
 - [ ] `bramble version` displays firmware version (uses i2c)
 - [ ] STM32 can be flashed from pi using openocd
+- [ ] `bramble canping 1N` works for another slot (uses local pi can interface)
