@@ -90,7 +90,7 @@ $ bramble canping 10  # If slot 0, ping my service processor
 
 ## Configure real time clock and nvram access
 
-Add to `/etc/config.txt` and reboot:
+Add to `/boot/config.txt` and reboot:
 ```
 dtoverlay=i2c-rtc,ds1307
 ```
