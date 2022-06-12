@@ -29,8 +29,8 @@ Solution: Connect SWD to pi GPIO and program using openocd:
 - Cut trace between J4 pin 2 and J1 pin A17
 - Solder a jumper from blue pill SWDIO to J4 pin 1
 - Solder a jumper from blue pill SWCLK to J4 pin 2
-- Solder a jumper from J4 pin 1 to J5 pin 22 (GPIO 25)
-- Solder a jumper from J4 pin 2 to J5 pin 23 (GPIO 11)
+- Solder a jumper from J4 pin 1 to J5 pin 36 (GPIO 16)
+- Solder a jumper from J4 pin 2 to J5 pin 33 (GPIO 13)
 
 ## ECO 5: Remove power LED
 
