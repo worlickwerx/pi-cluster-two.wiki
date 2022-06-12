@@ -27,8 +27,8 @@ Solution: Remove R12, R13.
 Problem: STM32 cannot be programmed by the pi.
 
 Solution: Connect SWD to pi GPIO and program using openocd:
-- Solder a jumper from J9 pin 3 (SWDIO) to J5 pin 22 (GPIO 25)
-- Solder a jumper from J9 pin 2 (SWCLK) to J5 pin 23 (GPIO 11)
+- Solder a jumper from J9 pin 3 (SWDIO) to J5 pin 36 (GPIO 16)
+- Solder a jumper from J9 pin 2 (SWCLK) to J5 pin 33 (GPIO 13)
 
 ## ECO 5: Remove power LED
 
