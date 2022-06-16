@@ -40,6 +40,15 @@ $ sudo rpi-eeprom-config --edit
 ```
 Set WAKE_ON_GPIO=0 and POWER_OFF_ON_HALT=1.  Save and exit.
 
+## Soft OS Shutdown Config
+
+Append to `/boot/config.txt`
+
+```
+dtoverlay=gpio-shutdown,gpio_pin=27,active_low=1,gpio_pull=up
+gpio=26=op,dh
+```
+
 ## Disable wireless
 
 Append to `/boot/config.txt` (and reboot):
