@@ -11,7 +11,7 @@ Alt Solution: since solder rework of this package is difficult due to pads compl
 Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux, CPU throttling, and potentially sdcard corruption. In addition, firmware has switched to using pi J2 to control power instead of switching PI_5V externally.
 
 Solution: do the following
-- Remove R8 current shunt
+- Remove R6 current shunt
 - Solder a jumper from R8 PI_5V pad to +5V
 - Solder a jumper from pi J2 GLOBAL_EN to U6 pin 27 (PB14)
 - Solder a jumper from pi J2 RUN_PG to U6 pin 29 (PA8)
