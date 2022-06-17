@@ -41,3 +41,9 @@ Solution: remove D1
 Problem: First access to I2C from pi sometimes fails
 
 Solution: I2C bus floats until pi pull-ups are energized. Add 4.7K resistors from 3V3 pad in breadboard area and SDA (J4 pin 3) and SCL (pin 5).
+
+## ECO 6: relocate GA0, GA1
+
+Problem: GA0, GA1 use 32KHZ OSC pins as GPIO inputs so real time clock cannot work on battery.
+
+Solution: cut traces from bus GA0, PA1 to PC15, PC14; solder jumper from GA0 to PA0, GA1 to PA1.
