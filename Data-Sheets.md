@@ -8,6 +8,8 @@
 
 [MCP2515 Stand-Alone CAN Controller with SPI Interface](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Stand-Alone-CAN-Controller-with-SPI-20001801J.pdf)
 
+[MCP2518FD External CAN FD Controller with SPI Interface](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf)
+
 [TCAN33x 3.3-V CAN Transceivers with CAN FD (Flexible Data Rate)](https://www.ti.com/lit/ds/symlink/tcan332.pdf)
 
 ### STM32
