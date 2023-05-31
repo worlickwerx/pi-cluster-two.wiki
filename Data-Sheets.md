@@ -4,6 +4,8 @@
 
 [AP64501 3.8V TO 40V INPUT, 5A LOW IQ SYNCHRONOUS BUCK WITH PROGRAMMABLE SOFT-START TIME](https://www.diodes.com/assets/Datasheets/AP64501.pdf)
 
+[Mean Well LRS-100-5 100W Single Output Switching Power Supply](https://www.meanwell.com/webapp/product/search.aspx?prod=LRS-100&c=ac1ebad9-8936-4b27-8dc3-4b9cf2296f1b)
+
 ### CAN Bus
 
 [MCP2515 Stand-Alone CAN Controller with SPI Interface](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Stand-Alone-CAN-Controller-with-SPI-20001801J.pdf)
