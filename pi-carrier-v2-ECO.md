@@ -12,7 +12,7 @@ Problem: under compute load or with USB devices plugged in, 5V_PI dips below 4.7
 
 Solution: do the following
 - Remove R6 current shunt
-- Solder a jumper from R8 PI_5V pad to +5V
+- Solder a jumper from pi J4 pins 2,4 to BUSS5V_2 (J1 pins A32, B32, C32)
 - Solder a jumper from pi J2 GLOBAL_EN to U6 pin 27 (PB14)
 - Solder a jumper from pi J2 RUN_PG to U6 pin 29 (PA8)
 
