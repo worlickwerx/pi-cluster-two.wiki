@@ -1,10 +1,10 @@
-ECO 1: Supply voltage range exceeded on STM32 VBATT
+## ECO 1: Supply voltage range exceeded on STM32 VBATT
 
 Problem: STM32 VBATT operating range is 1V8 - 3V6 but it is connected to BUS5V_SB
 
 Solution:
 
-ECO 2: Improve pi power delivery
+## ECO 2: Improve pi power delivery
 
 Problem: with wifi or USB devices plugged in, 5V_PI dips below 4.75 V causing under-voltage warnings from Linux.
 
