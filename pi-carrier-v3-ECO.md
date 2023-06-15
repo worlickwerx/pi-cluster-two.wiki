@@ -1,6 +1,8 @@
 ## ECO 1: Supply voltage range exceeded on STM32 VBATT
 
 Problem: STM32 VBATT operating range is 1V8 - 3V6 but it is connected to BUS5V_SB
+* Cut trace between D1 pin 2 and BUS5V_SB (J1 A11)
+* Solder a jumper between D1 pin 2 and R5 +3V3
 
 Solution:
 
