@@ -1,3 +1,5 @@
+NOTE: J4 is wired backwards on v2 and is unusable for Pi Hat boards
+
 ## ECO 1: increase CAN oscillator frequency  ###
 
 Problem: the Pi CAN interface cannot run at designed 1MB/s due to wrong clock frequency.
