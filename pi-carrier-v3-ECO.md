@@ -13,3 +13,11 @@ Problem: with wifi or USB devices plugged in, 5V_PI dips below 4.75 V causing un
 Solution:  Bypass the PTC
 * Cut the heavy 5V trace on the front of the board next to J4 pins 2,4
 * Solder a jumper from pi J4 pins 2,4 to BUSS5V_2 (J1 pins A32, B32, C32)
+
+## ECO 3: Add back panel power button
+
+Problem: pi cannot be turned on without CAN controller
+
+Solution: repurpose TROUT backplane connector in slot 0 for power button
+
+Connect STM32 PA3 (pin 13) to J1 A2; connect J1 A32 to J1 A26.
