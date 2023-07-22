@@ -47,3 +47,12 @@ Solution: I2C bus floats until pi pull-ups are energized. Add 4.7K resistors fro
 Problem: GA0, GA1 use 32KHZ OSC pins as GPIO inputs so real time clock cannot work on battery.
 
 Solution: cut traces from bus GA0 to PC15, GA1 to PC14; solder jumper from GA0 to PA0, GA1 to PA1.
+
+## ECO 7: add back panel power button
+
+Problem: pi cannot be turned on without CAN controller
+
+Solution: repurpose TROUT backplane connector in slot 0 for power button
+
+Connect STM32 PA3 (pin 13) to J1 A2; connect J1 A32 to J1 A26.
+
