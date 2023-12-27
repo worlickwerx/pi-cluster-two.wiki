@@ -20,4 +20,4 @@ Problem: pi cannot be turned on without CAN controller
 
 Solution: repurpose TROUT backplane connector in slot 0 for power button
 
-Connect STM32 PA3 (pin 13) to J1 A2; connect J1 A32 to J1 A26.
+Connect STM32 PA3 (pin 13) to J1 A25; connect J1 A32 to J1 A26.
