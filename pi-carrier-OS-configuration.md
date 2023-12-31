@@ -68,7 +68,7 @@ dtoverlay=spi1-1cs
 # v2 board
 #dtoverlay=mcp2515,spi1-0,oscillator=16000000,speed=1000000,interrupt=12
 # v3 board
-dtoverlay=mcp251xfd,spi1-0,interrupt=12,oscillator=40000000,speed=1000000
+dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,speed=1000000,interrupt=12
 ```
 Create `/etc/systemd/network/80-can.network`:
 ```
