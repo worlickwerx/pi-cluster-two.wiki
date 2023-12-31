@@ -64,8 +64,12 @@ Append to `/boot/config.txt` (and reboot):
 ```
 # Enable pi-carrier CAN interface on SPI1.0
 dtparam=spi=on
+# v2 board
+#dtoverlay=spi1-1cs
+#dtoverlay=mcp2515,spi1-0,oscillator=16000000,speed=1000000,interrupt=12
+# v3 board
 dtoverlay=spi1-1cs
-dtoverlay=mcp2515,spi1-0,oscillator=16000000,speed=1000000,interrupt=12
+dtoverlay=mcp251xfd,spi1-0,interrupt=12,oscillator=40000000,speed=1000000
 ```
 Create `/etc/systemd/network/80-can.network`:
 ```
