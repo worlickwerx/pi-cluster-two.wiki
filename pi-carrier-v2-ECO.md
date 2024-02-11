@@ -58,7 +58,7 @@ Solution: repurpose TROUT backplane connector in slot 0 for power button
 
 Connect STM32 PA3 (pin 13) to J1 A2; connect J1 A32 to J1 A26.
 
-ECO 9: repurpose PA6
+## ECO 9: repurpose PA6
 
 Problem: later firmware relies on PA6 pull low to indicate P5 power mode, but original boards used it for power toggle and it is pulled low by R2.
 
