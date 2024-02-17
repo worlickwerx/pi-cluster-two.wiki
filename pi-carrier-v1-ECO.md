@@ -49,9 +49,3 @@ Solution: I2C bus floats until pi pull-ups are energized.  Add 4.7K resistors be
 Problem: GA0, GA1 use 32KHZ OSC pins as GPIO inputs so real time clock cannot work on battery.
 
 Solution: cut traces from bus GA0, PA1 to PC15, PC14; solder jumper from GA0 to PA0, GA1 to PA1.
-
-## ECO 8: repurpose PA6
-
-Problem: later firmware relies on PA6 pull low to indicate P5 power mode, but original boards used it for power toggle and it is pulled low by R2.
-
-Solution: remove R2.
