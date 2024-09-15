@@ -53,6 +53,10 @@ Update the OS
     (chroot)# apt update
     (chroot)# apt dist-upgrade
 
+Localize, enable serial console, etc (see other wiki page)
+
+    (chroot)# raspi-config
+
 Add packages
 
     (chroot)# apt install open-iscsi
