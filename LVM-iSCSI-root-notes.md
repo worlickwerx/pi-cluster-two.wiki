@@ -46,13 +46,13 @@ Chroot into `/osimage`.  Or use a script that mounts the special file systems in
 
 Remove the root and `/boot/firmware` entries from fstab:
 
-    (chroot) # vi /etc/fstab
+    (chroot)# vi /etc/fstab
 
 Update the OS
 
-    (chroot) # apt update
-    (chroot) # apt dist-upgrade
+    (chroot)# apt update
+    (chroot)# apt dist-upgrade
 
 Add packages
 
-    (chroot) # apt install open-iscsi
+    (chroot)# apt install open-iscsi
