@@ -28,11 +28,11 @@ Create any local file systems, e.g.
     # mount /osimage
 
     # fdisk -l 2024-07-04-raspios-bookworm-arm64-lite.img  # get start block of root and boot
-    # mount -o loop,offset=$((512*root_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt/src
-    # mount -o loop,offset=$((512*firmware_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt/src/boot/firmware
+    # mount -o loop,offset=$((512*root_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt
+    # mount -o loop,offset=$((512*firmware_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt/boot/firmware
 
-    # rsync -av /mnt/src/ /osimage/
-    # umount /mnt/src/boot/firmware
-    # umount /mnt/src
+    # rsync -av /mnt/ /osimage/
+    # umount /mnt/boot/firmware
+    # umount /mnt
 
 ## Update base OS image
