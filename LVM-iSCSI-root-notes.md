@@ -79,8 +79,8 @@ and assume any updates to the kernel, initrd, or firmware will be done in the ba
         ln -s ../$i 34b47fcf/$i; done
     (chroot)# cp cmdline.txt config.txt 34b47fcf/
 
-Note that the symlinks for kernel and initramfs point to files in firmware which are in turn copies of files in `/boot`.
-When a new kernel is installed or initrd rebuilt, the copies in firmware are updated from originals in `/boot`
+Note that the symlinks for kernel and initramfs point to files in `/boot/firmware` which are in turn copies of files in `/boot`.
+When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/firmware` are updated from originals in `/boot`
 
 ## Set up per -client
 
