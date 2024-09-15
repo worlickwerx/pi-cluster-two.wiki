@@ -87,7 +87,30 @@ When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/fir
 
 ## Create LVM snapshots for each client
 
+Running out of space in the snapshot is not handled well so give it enough storage so that cannot happen.
+Space is utilized in the snapshot as either `/osimage` or the read-write snapshot are changed.
+
+    # lvcreate -L 16G -n picl1 --snapshot /dev/picl/bookworm
+
 ## Create an iSCSI target for each snapshot
+   
+    # apt install tgt
+
+Create `/etc/tgt/conf.d/root.conf`
+
+    <target iqn.2022-01.com.worlickwerx:picl1>
+        backing-store /dev/mapper/picl-picl1
+        initiator-name iqn.2022-01.com.worlickwerx:picl1
+    </target>
+
+Enable/start tgt service
+
+    # systemctl enable tgt
+    # systemctl start tgt
+
+Confirm that target exists
+
+    # tgtadm --mode target --op show
 
 ## Set clients to network boot from iSCSI
 
