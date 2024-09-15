@@ -56,3 +56,13 @@ Update the OS
 Add packages
 
     (chroot)# apt install open-iscsi
+
+## Set up TFTP
+
+Dnsmasq can do it with e.g.
+
+    enable-tftp
+    tftp-root=/osimage/boot/firmware
+    pxe-service=0,"Raspberry Pi Boot"
+
+    
