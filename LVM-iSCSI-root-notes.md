@@ -69,4 +69,9 @@ Dnsmasq can do it with e.g.
     tftp-root=/osimage/boot/firmware
     pxe-service=0,"Raspberry Pi Boot"
 
-    
+Create per-client subdirectories in firmware with symlinks (for pi 4 in this example)
+
+    (chroot)# cd /osimage/boot/firmware
+    (chroot)# mkdir 34b47fcf
+    (chroot)# for i in bcm2711-rpi-4-b.dtb start4.elf fixup4.dat kernel8.img initramfs8 overlays; do ln -s ../$i 34b47fcf/$i; done
+    (chroot)# cp cmdline.txt config.txt 34b47fcf/
