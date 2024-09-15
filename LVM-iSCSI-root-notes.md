@@ -73,6 +73,9 @@ Create per-client subdirectories in firmware with symlinks (for pi 4 in this exa
 The base image's `/osimage/boot/firmware` will be used for tftpboot so we do this per-client stuff there
 and assume any updates to the kernel, initrd, or firmware will be done in the base image, not in the client snapshot.
 
+Although the per-client subdirectory is not required to bootstrap, it is required if `config.txt` or `cmdline.txt` are
+different on some clients.  For iSCSI boot, the root path on the kernel command line will be different for each client.
+
     (chroot)# cd /osimage/boot/firmware
     (chroot)# mkdir 34b47fcf
     (chroot)# for i in bcm2711-rpi-4-b.dtb start4.elf fixup4.dat kernel8.img initramfs8 overlays; do
