@@ -11,20 +11,20 @@ Set up volume group consisting of extra disk on management node
     # sudo apt install lvm2
     # fdisk /dev/sda   # create primary partition with type linux LVM (8e)
     # pvcreate /dev/sda1
-    # vgcreate picl /dev/sda1
+    # vgcreate picljar /dev/sda1
 
 Create any local file systems, e.g.
 
-    # lvcreate -L 50G -n home picl
-    # mkfs.ext4 /dev/mapper/picl-home
-    # vi fstab # add home fs (use /dev/mapper/picl-home path)
+    # lvcreate -L 50G -n home picljar
+    # mkfs.ext4 /dev/mapper/picljar-home
+    # vi fstab # add home fs (use /dev/mapper/picljar-home path)
 
 ## Create base OS image
 
-    # lvcreate -L 16G -n bookworm picl
-    # mkfs.ext4 /dev/mapper/picl-bookworm
+    # lvcreate -L 16G -n bookworm picljar
+    # mkfs.ext4 /dev/mapper/picljar-bookworm
     # mkdir /osimage
-    # vi /etc/fstab  # add entry to mount /dev/mapper/picl-bookworm on /osimage
+    # vi /etc/fstab  # add entry to mount /dev/mapper/picljar-bookworm on /osimage
     # mount /osimage
 
     # fdisk -l 2024-07-04-raspios-bookworm-arm64-lite.img  # get start block of root and boot
@@ -90,7 +90,7 @@ When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/fir
 Running out of space in the snapshot is not handled well so give it enough storage so that cannot happen.
 Space is utilized in the snapshot as either `/osimage` or the read-write snapshot are changed.
 
-    # lvcreate -L 16G -n picl1 --snapshot /dev/picl/bookworm
+    # lvcreate -L 16G -n root1 --snapshot /dev/picljar/bookworm
 
 ## Create an iSCSI target for each snapshot
    
@@ -98,9 +98,9 @@ Space is utilized in the snapshot as either `/osimage` or the read-write snapsho
 
 Create `/etc/tgt/conf.d/root.conf`
 
-    <target iqn.2022-01.com.worlickwerx:picl1>
-        backing-store /dev/mapper/picl-picl1
-        initiator-name iqn.2022-01.com.worlickwerx:picl1
+    <target iqn.2022-01.com.worlickwerx:root1>
+        backing-store /dev/mapper/picljar-root1
+        initiator-name iqn.2022-01.com.worlickwerx:root1
     </target>
 
 Enable/start tgt service
