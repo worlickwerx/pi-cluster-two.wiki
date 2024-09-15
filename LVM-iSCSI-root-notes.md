@@ -39,13 +39,20 @@ Create any local file systems, e.g.
 
 Chroot into `/osimage`.  Or use a script that mounts the special file systems in a private namespace to avoid needing to unmount when done, like [this one](https://gist.github.com/lpenz/a80eca8420bbe689e42e45767fe0fa63)
 
-    # mount -t devtmpfs dev /osimage/dev
-    # mount -t proc proc /osimage/proc
-    # mount -t sysfs sysfs /osimage/sys
-    # mount -t none -o bind /run /osimage/run
+    # mount -t proc /proc /osimage/proc
+    # mount --rbind /sys /osimage/sys
+    # mount --rbind /dev /osimage/dev
     # chroot /osimage
+
+Remove the root and `/boot/firmware` entries from fstab:
+
+    # vi /etc/fstab
 
 Update the OS
 
     # apt update
     # apt dist-upgrade
+
+Add packages
+
+    # apt install open-iscsi
