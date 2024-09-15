@@ -91,6 +91,7 @@ Running out of space in the snapshot is not handled well so give it enough stora
 Space is utilized in the snapshot as either `/osimage` or the read-write snapshot are changed.
 
     # lvcreate -L 16G -n root1 --snapshot /dev/picljar/bookworm
+    # e2label /dev/mapper/picljar-root1 root1
 
 ## Create an iSCSI target for each snapshot
    
@@ -114,3 +115,14 @@ Confirm that target exists
 
 ## Set clients to network boot from iSCSI
 
+Edit client's `cmdline.txt` to look like this (line breaks added for clarity - remove them)
+
+    console=serial0,115200 ip=dhcp rootfstype=ext4 elevator=deadline root=LABEL=root1 
+        iscsi_initiator=qn.2022-01.com.worlickwerx:root1
+        iscsi_target_name=iqn.2022-01.com.worlickwerx:root1
+        iscsi_target_ip=192.168.88.252
+        rw rootwait
+
+Boot the client and add root to /etc/fstab:
+
+    LABEL=root1     /               ext4    defaults          0       1
