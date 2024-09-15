@@ -123,6 +123,14 @@ Edit client's `cmdline.txt` to look like this (line breaks added for clarity - r
         iscsi_target_ip=192.168.88.252
         rw rootwait
 
-Boot the client and add root to /etc/fstab:
+## On client
+
+After booting the client perform the following steps and reboot:
+
+Add root to /etc/fstab:
 
     LABEL=root1     /               ext4    defaults          0       1
+
+Drop the static hostname so the DHCP one is used on the next rebooot
+
+    # hostnamectl hostname --static ""
