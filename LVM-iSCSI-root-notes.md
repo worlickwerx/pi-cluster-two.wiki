@@ -69,10 +69,19 @@ Dnsmasq can do it with e.g.
     tftp-root=/osimage/boot/firmware
     pxe-service=0,"Raspberry Pi Boot"
 
-Create per-client subdirectories in firmware with symlinks (for pi 4 in this example)
+Create per-client subdirectories in firmware with symlinks (for pi 4 in this example).
+The base image's `/osimage/boot/firmware` will be used for tftpboot so we do this per-client stuff there
+and assume any updates to the kernel, initrd, or firmware will be done in the base image, not in the client snapshot.
 
     (chroot)# cd /osimage/boot/firmware
     (chroot)# mkdir 34b47fcf
     (chroot)# for i in bcm2711-rpi-4-b.dtb start4.elf fixup4.dat kernel8.img initramfs8 overlays; do
         ln -s ../$i 34b47fcf/$i; done
     (chroot)# cp cmdline.txt config.txt 34b47fcf/
+
+Note that the symlinks for kernel and initramfs point to files in firmware which are in turn copies of files in `/boot`.
+When a new kernel is installed or initrd rebuilt, the copies in firmware are updated from originals in `/boot`
+
+## Set up per -client
+
+## Set clients to network boot
