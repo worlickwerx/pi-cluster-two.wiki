@@ -73,5 +73,6 @@ Create per-client subdirectories in firmware with symlinks (for pi 4 in this exa
 
     (chroot)# cd /osimage/boot/firmware
     (chroot)# mkdir 34b47fcf
-    (chroot)# for i in bcm2711-rpi-4-b.dtb start4.elf fixup4.dat kernel8.img initramfs8 overlays; do ln -s ../$i 34b47fcf/$i; done
+    (chroot)# for i in bcm2711-rpi-4-b.dtb start4.elf fixup4.dat kernel8.img initramfs8 overlays; do
+        ln -s ../$i 34b47fcf/$i; done
     (chroot)# cp cmdline.txt config.txt 34b47fcf/
