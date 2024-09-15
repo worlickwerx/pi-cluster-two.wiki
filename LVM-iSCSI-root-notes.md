@@ -85,7 +85,7 @@ different on some clients.  For iSCSI boot, the root path on the kernel command 
 Note that the symlinks for kernel and initramfs point to files in `/boot/firmware` which are in turn copies of files in `/boot`.
 When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/firmware` are updated from originals in `/boot`
 
-## Create LVM snapshots for each client
+## Create client snapshots
 
 Running out of space in the snapshot is not handled well so give it enough storage so that cannot happen.
 Space is utilized in the snapshot as either `/osimage` or the read-write snapshot are changed.
@@ -93,7 +93,7 @@ Space is utilized in the snapshot as either `/osimage` or the read-write snapsho
     # lvcreate -L 16G -n root1 --snapshot /dev/picljar/bookworm
     # e2label /dev/mapper/picljar-root1 root1
 
-## Create an iSCSI target for each snapshot
+## Create iSCSI targets
    
     # apt install tgt
 
@@ -113,7 +113,7 @@ Confirm that target exists
 
     # tgtadm --mode target --op show
 
-## Set clients to network boot from iSCSI
+## Pre-boot client setup
 
 Edit client's `cmdline.txt` to look like this (line breaks added for clarity - remove them)
 
@@ -123,7 +123,7 @@ Edit client's `cmdline.txt` to look like this (line breaks added for clarity - r
         iscsi_target_ip=192.168.88.252
         rw rootwait
 
-## On client
+## Post-boot client setup
 
 After booting the client perform the following steps and reboot:
 
