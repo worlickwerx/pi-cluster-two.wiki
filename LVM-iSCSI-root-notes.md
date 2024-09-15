@@ -82,6 +82,9 @@ and assume any updates to the kernel, initrd, or firmware will be done in the ba
 Note that the symlinks for kernel and initramfs point to files in `/boot/firmware` which are in turn copies of files in `/boot`.
 When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/firmware` are updated from originals in `/boot`
 
-## Set up per -client
+## Create LVM snapshots for each client
 
-## Set clients to network boot
+## Create an iSCSI target for each snapshot
+
+## Set clients to network boot from iSCSI
+
