@@ -36,3 +36,16 @@ Create any local file systems, e.g.
     # umount /mnt
 
 ## Update base OS image
+
+Chroot into `/osimage`.  Or use a script that mounts the special file systems in a private namespace to avoid needing to unmount when done, like [this one](https://gist.github.com/lpenz/a80eca8420bbe689e42e45767fe0fa63)
+
+    # mount -t devtmpfs dev /osimage/dev
+    # mount -t proc proc /osimage/proc
+    # mount -t sysfs sysfs /osimage/sys
+    # mount -t none -o bind /run /osimage/run
+    # chroot /osimage
+
+Update the OS
+
+    # apt update
+    # apt dist-upgrade
