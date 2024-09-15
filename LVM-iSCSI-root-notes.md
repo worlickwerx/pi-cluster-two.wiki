@@ -8,6 +8,7 @@ Give each diskless node a read-write iSCSI block device served from a private sn
 
 Set up volume group consisting of extra disk on management node
 
+    # sudo apt install lvm2
     # fdisk /dev/sda   # create primary partition with type linux LVM (8e)
     # pvcreate /dev/sda1
     # vgcreate picl /dev/sda1
