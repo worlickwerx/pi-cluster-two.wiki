@@ -139,6 +139,4 @@ Add root to /etc/fstab:
 
     LABEL=root1     /               ext4    defaults          0       1
 
-Drop the static hostname so the DHCP one is used on the next rebooot
-
-    # hostnamectl hostname --static ""
+## Procedure to update base image
