@@ -134,12 +134,14 @@ Edit client's `cmdline.txt` to look like this (line breaks added for clarity - r
 ## Boot the nodes
 
 Do a little dance.
+
 Each node has a private, persistent root file system and can be managed as though it had an sdcard.
 
-A caveat is that /boot/firmware may be updated in the node image, but that won't updated in the base image.
-Also, in theory the snapshot devices slow down as things change.
+A caveat is that if `/boot/firmware` is updated in the node image, it becomes out of sync with what the node actually boots,
+which is still `/osimage/boot/firmwware/<serial>`.  This means the kernel and firmware should not be updated on the nodes,
+but in the base image as described next.
 
-## Installing packages etc
+## Installing packages, etc
 
 To update packages across the cluster, one can follow this procedure.
 
@@ -159,3 +161,7 @@ Recreate snapshots and restart tgt
     lvcreate -L 1G -n picl1 --snapshot /dev/mapper/picljar-picl1
 
 And nodes can be restarted.
+
+## Caveats
+
+Still haven't worked out how firmware updates can work with this setup.  They are "scheduled" by creating a `firmware.upd` file in `/boot/firmware` which would have no effect.
