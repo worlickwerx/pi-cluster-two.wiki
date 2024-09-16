@@ -23,6 +23,7 @@ Create any local file systems, e.g.
 
     # lvcreate -L 16G -n bookworm picljar
     # mkfs.ext4 /dev/mapper/picljar-bookworm
+    # e2label /dev/mapper/picljar-bookworm root
     # mkdir /osimage
     # vi /etc/fstab  # add entry to mount /dev/mapper/picljar-bookworm on /osimage
     # mount /osimage
@@ -44,13 +45,13 @@ Chroot into `/osimage`.  Or use a script that mounts the special file systems in
     # mount --rbind /dev /osimage/dev
     # chroot /osimage
 
-Remove the root and `/boot/firmware` entries from fstab:
-
-    (chroot)# vi /etc/fstab
-
 Remove the static hostname so the DHCP one is used
 
     (chroot)# rm /etc/hostname
+
+Remove replace the root and firmare mounts in `/etc/fstab` with:
+
+    LABEL=root / ext4 defaults 0 1
 
 Update the OS
 
@@ -91,15 +92,13 @@ When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/fir
 
 ## Create client snapshots
 
-set
 Running out of space in the snapshot is not handled well so configure LVM to automatically extend snapshots when they reach 70 percent of the configured size.  Edit /etc/lvm/lvm.conf and uncomment
 
     snapshot_autoextend_threshold = 70
 
 Space is utilized in the snapshot as either `/osimage` or the read-write snapshot are changed.
 
-    # lvcreate -L 1G -n root1 --snapshot /dev/picljar/bookworm
-    # e2label /dev/mapper/picljar-root1 root1
+    # lvcreate -L 1G -n picl1 --snapshot /dev/mapper/picljar-bookworm
 
 ## Create iSCSI targets
    
@@ -107,9 +106,9 @@ Space is utilized in the snapshot as either `/osimage` or the read-write snapsho
 
 Create `/etc/tgt/conf.d/root.conf`
 
-    <target iqn.2022-01.com.worlickwerx:root1>
-        backing-store /dev/mapper/picljar-root1
-        initiator-name iqn.2022-01.com.worlickwerx:root1
+    <target iqn.2022-01.com.worlickwerx:picl1>
+        backing-store /dev/mapper/picljar-picl1
+        initiator-name iqn.2022-01.com.worlickwerx:picl1
     </target>
 
 Enable/start tgt service
@@ -125,18 +124,24 @@ Confirm that target exists
 
 Edit client's `cmdline.txt` to look like this (line breaks added for clarity - remove them)
 
-    console=serial0,115200 ip=dhcp rootfstype=ext4 elevator=deadline root=LABEL=root1 
-        iscsi_initiator=qn.2022-01.com.worlickwerx:root1
-        iscsi_target_name=iqn.2022-01.com.worlickwerx:root1
+    console=serial0,115200 ip=dhcp rootfstype=ext4 elevator=deadline root=LABEL=root
+        iscsi_initiator=qn.2022-01.com.worlickwerx:picl1
+        iscsi_target_name=iqn.2022-01.com.worlickwerx:picl1
         iscsi_target_ip=192.168.88.252
         rw rootwait
 
-## Post-boot client setup
+## Updating the base image
 
-After booting the client perform the following steps and reboot:
+Stop all the nodes, then stop the tgt service and remove existing snapshots
 
-Add root to /etc/fstab:
+    systemctl stop tgt  # this may need to time out
+    lvremove /dev/mapper/picljar-picl1
 
-    LABEL=root1     /               ext4    defaults          0       1
+Now modify `/osimage`.
+Actually this could happen in parallel with the running system but it would increase the size of snapshots which are only going to be deleted.
 
-## Procedure to update base image
+Recreate snapshot and restart tgt
+
+    lvcreate -L 1G -n picl1 --snapshot /dev/mapper/picljar-picl1
+
+And nodes can be restarted.
