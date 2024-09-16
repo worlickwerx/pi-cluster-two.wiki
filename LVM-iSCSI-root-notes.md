@@ -48,6 +48,10 @@ Remove the root and `/boot/firmware` entries from fstab:
 
     (chroot)# vi /etc/fstab
 
+Remove the static hostname so the DHCP one is used
+
+    (chroot)# rm /etc/hostname
+
 Update the OS
 
     (chroot)# apt update
@@ -87,10 +91,14 @@ When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/fir
 
 ## Create client snapshots
 
-Running out of space in the snapshot is not handled well so give it enough storage so that cannot happen.
+set
+Running out of space in the snapshot is not handled well so configure LVM to automatically extend snapshots when they reach 70 percent of the configured size.  Edit /etc/lvm/lvm.conf and uncomment
+
+    snapshot_autoextend_threshold = 70
+
 Space is utilized in the snapshot as either `/osimage` or the read-write snapshot are changed.
 
-    # lvcreate -L 16G -n root1 --snapshot /dev/picljar/bookworm
+    # lvcreate -L 1G -n root1 --snapshot /dev/picljar/bookworm
     # e2label /dev/mapper/picljar-root1 root1
 
 ## Create iSCSI targets
