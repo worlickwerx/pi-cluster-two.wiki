@@ -4,6 +4,8 @@
 
 Give each diskless node a read-write iSCSI block device served from a private snapshot of a shared root LVM volume.
 
+These are some early notes.  Of course things that tend to be repeated for each node in the cluster should be scripted.
+
 ## LVM setup
 
 Set up volume group consisting of extra disk on management node
