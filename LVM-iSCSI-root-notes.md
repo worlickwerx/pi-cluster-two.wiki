@@ -22,15 +22,14 @@ Create any local file systems, e.g.
 ## Create base OS image
 
     # lvcreate -L 16G -n bookworm picljar
-    # mkfs.ext4 /dev/mapper/picljar-bookworm
-    # e2label /dev/mapper/picljar-bookworm root
+    # mkfs.ext4 -L root /dev/mapper/picljar-bookworm
     # mkdir /osimage
     # vi /etc/fstab  # add entry to mount /dev/mapper/picljar-bookworm on /osimage
     # mount /osimage
 
     # fdisk -l 2024-07-04-raspios-bookworm-arm64-lite.img  # get start block of root and boot
-    # mount -o loop,offset=$((512*root_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt
-    # mount -o loop,offset=$((512*firmware_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt/boot/firmware
+    # mount -o loop,offset=$((512*$root_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt
+    # mount -o loop,offset=$((512*$firmware_start)) 2024-07-04-raspios-bookworm-arm64-lite.img /mnt/boot/firmware
 
     # rsync -av /mnt/ /osimage/
     # umount /mnt/boot/firmware
@@ -74,11 +73,11 @@ Dnsmasq can do it with e.g.
     tftp-root=/osimage/boot/firmware
     pxe-service=0,"Raspberry Pi Boot"
 
-Create per-client subdirectories in firmware with symlinks (for pi 4 in this example).
+Create per-client sub-directories in firmware with symlinks (for pi 4 in this example).
 The base image's `/osimage/boot/firmware` will be used for tftpboot so we do this per-client stuff there
 and assume any updates to the kernel, initrd, or firmware will be done in the base image, not in the client snapshot.
 
-Although the per-client subdirectory is not required to bootstrap, it is required if `config.txt` or `cmdline.txt` are
+Although the per-client sub-directory is not required to bootstrap, it is required if `config.txt` or `cmdline.txt` are
 different on some clients.  For iSCSI boot, the root path on the kernel command line will be different for each client.
 
     (chroot)# cd /osimage/boot/firmware
@@ -94,7 +93,9 @@ When a new kernel is installed or initramfs is rebuilt, the copies in `/boot/fir
 
 Running out of space in the snapshot is not handled well so configure LVM to automatically extend snapshots when they reach 70 percent of the configured size.  Edit /etc/lvm/lvm.conf and uncomment
 
-    snapshot_autoextend_threshold = 70
+    activation {
+        snapshot_autoextend_threshold = 70
+    }
 
 Space is utilized in the snapshot as either `/osimage` or the read-write snapshot are changed.
 
@@ -130,17 +131,30 @@ Edit client's `cmdline.txt` to look like this (line breaks added for clarity - r
         iscsi_target_ip=192.168.88.252
         rw rootwait
 
-## Updating the base image
+## Boot the nodes
+
+Do a little dance.
+Each node has a private, persistent root file system and can be managed as though it had an sdcard.
+
+A caveat is that /boot/firmware may be updated in the node image, but that won't updated in the base image.
+Also, in theory the snapshot devices slow down as things change.
+
+## Installing packages etc
+
+To update packages across the cluster, one can follow this procedure.
 
 Stop all the nodes, then stop the tgt service and remove existing snapshots
 
     systemctl stop tgt  # this may need to time out
     lvremove /dev/mapper/picljar-picl1
 
-Now modify `/osimage`.
-Actually this could happen in parallel with the running system but it would increase the size of snapshots which are only going to be deleted.
+Modify `/osimage`.  For example
 
-Recreate snapshot and restart tgt
+    # chroot/mount magic from above
+    (chroot)# apt update
+    (chroot)# apt dist-upgrade
+
+Recreate snapshots and restart tgt
 
     lvcreate -L 1G -n picl1 --snapshot /dev/mapper/picljar-picl1
 
