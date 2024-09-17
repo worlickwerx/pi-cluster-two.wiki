@@ -1,10 +1,10 @@
 # LVM iSCSI root notes
 
+These are early notes that don't involve any scripts developed to streamline the process for a cluster.
+
 ## Goal
 
 Give each diskless node a read-write iSCSI block device served from a private snapshot of a shared root LVM volume.
-
-These are some early notes.  Of course things that tend to be repeated for each node in the cluster should be scripted.
 
 ## LVM setup
 
@@ -143,14 +143,14 @@ A caveat is that if `/boot/firmware` is updated in the node image, it becomes ou
 which is still `/osimage/boot/firmwware/<serial>`.  This means the kernel and firmware should not be updated on the nodes,
 but in the base image as described next.
 
-## Installing packages, etc
+## Updates
 
-To update packages across the cluster, one can follow this procedure.
+Updates can be performed directly on compute nodes and they will persist; however, a process that involves updating the base image ensures that compute nodes remain synchronized.  In addition, updates to the firmware directory (e.g. kernel and initrd) must be performed in the base image.  To update the image, perform the following steps:
 
 Stop all the nodes, then stop the tgt service and remove existing snapshots
 
     systemctl stop tgt  # this may need to time out
-    lvremove /dev/mapper/picljar-picl1
+    lvremove -f picljar/picl1
 
 Modify `/osimage`.  For example
 
@@ -160,10 +160,17 @@ Modify `/osimage`.  For example
 
 Recreate snapshots and restart tgt
 
+    umount /osimage
     lvcreate -L 1G -n picl1 --snapshot /dev/mapper/picljar-picl1
+    mount /osimage
+    systemctl start tgt
 
 And nodes can be restarted.
 
 ## Caveats
 
-Still haven't worked out how firmware updates can work with this setup.  They are "scheduled" by creating a `firmware.upd` file in `/boot/firmware` which would have no effect.
+Issues to be worked out
+
+### eeprom updates
+
+EEPROM updates are scheduled by placing an update file in `/boot/firmware` which would be ignored in the TFTP boot scheme.
