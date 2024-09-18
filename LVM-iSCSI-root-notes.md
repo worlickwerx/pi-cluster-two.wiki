@@ -59,6 +59,11 @@ Avoid warning ssh warning:
 
     (chroot)# rm -f /usr/share/userconf-pi/sshd_banner
 
+Generate ssh host keys and then prevent raspberrypi-sys-mods from regenerating them on each node:
+
+    (chroot)# dpkg-reconfigure openssh-server
+    (chroot)# systemctl disable regenerate_ssh_host_keys
+
 Update the OS
 
     (chroot)# apt update
