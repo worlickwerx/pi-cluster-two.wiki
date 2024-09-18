@@ -1,6 +1,7 @@
 # LVM iSCSI root notes
 
 These are early notes that don't involve any scripts developed to streamline the process for a cluster.
+They apply to raspbian 12 (bookworm).
 
 ## Goal
 
@@ -53,6 +54,10 @@ Remove the static hostname so the DHCP one is used
 Remove replace the root and firmare mounts in `/etc/fstab` with:
 
     LABEL=root / ext4 defaults 0 1
+
+Avoid warning ssh warning:
+
+    (chroot)# rm -f /usr/share/userconf-pi/sshd_banner
 
 Update the OS
 
