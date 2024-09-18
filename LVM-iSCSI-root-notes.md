@@ -55,11 +55,12 @@ Remove replace the root and firmare mounts in `/etc/fstab` with:
 
     LABEL=root / ext4 defaults 0 1
 
-Generate ssh host keys and then prevent raspberrypi-sys-mods and userconfig-pi from regenerating keys on first boot and from warning about renaming the pi account:
+Generate ssh host keys and remove some rpi packages that are a nuisance in this environment.
+Specifically, userconf-pi nags us to create a user account, and raspberrypi-sys-mods regenerates
+ssh host keys on first boot (which means every image build for us).
 
     (chroot)# dpkg-reconfigure openssh-server
-    (chroot)# systemctl disable regenerate_ssh_host_keys
-    (chroot)# systemctl disable userconfig
+    (chroot)# dpkg -r pi-bluetooth userconf-pi raspberrypi-sys-mods
 
 Update the OS
 
