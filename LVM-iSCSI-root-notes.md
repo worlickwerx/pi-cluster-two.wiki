@@ -55,14 +55,11 @@ Remove replace the root and firmare mounts in `/etc/fstab` with:
 
     LABEL=root / ext4 defaults 0 1
 
-Avoid warning ssh warning:
-
-    (chroot)# rm -f /usr/share/userconf-pi/sshd_banner
-
-Generate ssh host keys and then prevent raspberrypi-sys-mods from regenerating them on each node:
+Generate ssh host keys and then prevent raspberrypi-sys-mods and userconfig-pi from regenerating keys on first boot and from warning about renaming the pi account:
 
     (chroot)# dpkg-reconfigure openssh-server
     (chroot)# systemctl disable regenerate_ssh_host_keys
+    (chroot)# systemctl disable userconfig
 
 Update the OS
 
