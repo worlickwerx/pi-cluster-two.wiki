@@ -72,6 +72,9 @@ Add packages
 
     (chroot)# apt install open-iscsi
 
+Perform any other customization such as adding users, ideally an automated process.
+To enable ansible to work in the image, call `unshare -u` before the chroot and then set the hostname to the name of one of the compute nodes and bind mount the ansible repo into the image.
+
 ## Set up TFTP
 
 Dnsmasq can do it with e.g.
@@ -140,13 +143,11 @@ Edit client's `cmdline.txt` to look like this (line breaks added for clarity - r
 
 ## Boot the nodes
 
+Turn the nodes on and they should boot.
+
 Do a little dance.
 
 Each node has a private, persistent root file system and can be managed as though it had an sdcard.
-
-A caveat is that if `/boot/firmware` is updated in the node image, it becomes out of sync with what the node actually boots,
-which is still `/osimage/boot/firmwware/<serial>`.  This means the kernel and firmware should not be updated on the nodes,
-but in the base image as described next.
 
 ## Updates
 
