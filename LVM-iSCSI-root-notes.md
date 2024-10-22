@@ -178,7 +178,22 @@ And nodes can be restarted.
 
 ## Caveats
 
-Issues to be worked out
+### Slow USB storage probing
+
+Sometimes the management node would fail to boot because LVM startup did not wait long enough for `/dev/sda1` to appear.
+This was mitigated with a workaround.  We add a systemd unit that causes the volume group to be activated after the device appears but as part of the early `sysinit.target` so that other things started later that require LVM based storage mounted (like dnsmasq requiring `/tftpboot -> /osimage`) do not fail.
+```ini
+[Unit]
+Description=Start picljar volume group after sda1 is hotplugged
+After=dev-sda1.device
+
+[Service]
+Type=oneshot
+ExecStart=vgchange -ay picljar
+
+[Install]
+WantedBy=sysinit.target
+```
 
 ### eeprom updates
 
