@@ -51,7 +51,7 @@ Remove the static hostname so the DHCP one is used
 
     (chroot)# rm /etc/hostname
 
-Remove replace the root and firmare mounts in `/etc/fstab` with:
+Replace the root and firmare mounts in `/etc/fstab` with:
 
     LABEL=root / ext4 defaults 0 1
 
